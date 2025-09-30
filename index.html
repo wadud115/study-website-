@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyPro - Your Learning Companion</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: #f4f7fb;
+      color: #333;
+    }
+    header {
+      background: #4A90E2;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+    }
+    header h1 {
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+    nav ul li {
+      margin-left: 20px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover {
+      color: #dfe9f5;
+    }
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(to right, #4A90E2, #50C9C3);
+      color: #fff;
+    }
+    .hero h2 {
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+    .hero button {
+      padding: 12px 25px;
+      background: #fff;
+      color: #4A90E2;
+      border: none;
+      font-size: 16px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+    }
+    .hero button:hover {
+      background: #4A90E2;
+      color: #fff;
+    }
+    .content {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+    }
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      color: #4A90E2;
+    }
+    .card p {
+      font-size: 16px;
+      color: #666;
+    }
+    footer {
+      text-align: center;
+      background: #4A90E2;
+      padding: 20px;
+      color: #fff;
+      margin-top: 50px;
+    }
+    .back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #4A90E2;
+      color: #fff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .back-to-top:hover {
+      background: #357ABD;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>StudyPro</h1>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h2>Empower Your Learning Journey</h2>
+    <p>Access curated courses, resources, and study materials anytime, anywhere.</p>
+    <button onclick="scrollToContent()">Explore Courses</button>
+  </section>
+
+  <section class="content" id="courses">
+    <div class="card">
+      <h3>Web Development</h3>
+      <p>Learn HTML, CSS, JavaScript, and build modern websites from scratch.</p>
+    </div>
+    <div class="card">
+      <h3>Data Science</h3>
+      <p>Master data analysis, machine learning, and visualization tools.</p>
+    </div>
+    <div class="card">
+      <h3>Mobile Apps</h3>
+      <p>Create powerful Android and iOS apps with cutting-edge frameworks.</p>
+    </div>
+    <div class="card">
+      <h3>Graphic Design</h3>
+      <p>Enhance your creativity with design tools like Photoshop and Illustrator.</p>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 StudyPro. All rights reserved.
+  </footer>
+
+  <button class="back-to-top" onclick="scrollToTop()">&#8679;</button>
+
+  <script>
+    const backToTop = document.querySelector('.back-to-top');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        backToTop.style.display = 'block';
+      } else {
+        backToTop.style.display = 'none';
+      }
+    });
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function scrollToContent() {
+      document.querySelector('#courses').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
